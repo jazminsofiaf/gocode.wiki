@@ -1,2 +1,2 @@
-# About GO 
+# About this Project
 
