@@ -1,6 +1,22 @@
-::[[go function]]
+::[[For loop]]
+ "for" [ Condition | ForClause | RangeClause ] Block .
+In its simplest form, a "for" statement specifies the repeated execution of a block as long as a boolean condition evaluates to true. The condition is evaluated before each iteration. If the condition is absent, it is equivalent to the boolean value true.
+ for true {
+    a *= 2
+ }
+is the same as
+ for  {
+    a *= 2
+ }
+
+
+::[[Go routines]]
 The go keyword is used to run a function in a new lightweight thread. To invoque the function in the new gorutine  will execute concurrently with the calling function and asynchronously with others gorutins.
 Goroutines run in the same address space, so access to shared memory must be synchronized
+  go foo(anyArg)
+
+ runtime.NumGoroutine()
+returns the number of goroutines that currently exist.
 ::
 ::[[Chain]]
 I understand a chain as a thread-safe-queue, a shared object to get message asynchronously from goroutines. 
