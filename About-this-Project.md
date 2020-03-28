@@ -1,4 +1,3 @@
-# About this Project
 ### Aim
 The program execute a crawl, looking from peer to peer 
 ### Imput
@@ -20,7 +19,9 @@ an example of arguments could be : `go run bcexplore-struct-sfr -o example -s 17
 what would the program do with this information? lest look up a run flow
 
 ### Run flow
-* first it parse the arguments, create the output file (or truncate if already exist)
+* first it parse the arguments, create the output file (or truncate if already exist) and save the ip:port in the variable `addessChannel`
 * call a go routine `checkPoolSize`, where check the value of `addressToTest`. If the values is equal to zero it would end the program.
-* 
+* Start a loop from 0 to 800, throw a go rutine `handleOnePeer` for each iteration
+* In the main threat a for loop (with no condition) is executed concurrently, in which start from the ip address entered as argument connect to it and ask for neighbor peers to visit. write the new addresses to the file as it gets them.
+
 
