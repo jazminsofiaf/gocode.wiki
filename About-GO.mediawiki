@@ -1,0 +1,23 @@
+::[[go function]]
+The go keyword is used to run a function in a new lightweight thread. To invoque the function in the new gorutine  will execute concurrently with the calling function and asynchronously with others gorutins.
+Goroutines run in the same address space, so access to shared memory must be synchronized
+::
+::[[Chain]]
+I understand a chain as a thread-safe-queue, a shared object to get message asynchronously from goroutines. 
+*  we can define buffered chains         
+  ci := make(chan int)                   
+  cj := make(chan int, 0)        
+* or buffered chains 
+  ck := make(chan int, 1)        
+  ck := make(chan int, 100)
+
+to send a value into a channel
+ ci <- 43
+to receive a value from a channel 
+ num_received := <- ci 
+
+
+With a buffered channel, a Go routine may put a value in the channel and then continue on with the next instruction without having to wait for someone to read from the channel. This is true unless the channel buffer is full.If a channel is full, the Go routine will wait for another Go routine to read from the channel before being able to put its own value there.
+
+::
+An unbuffered channel will have no room to store any data. So in order for a value to be passed over an unbuffered channel, the sending Go routine will block until the receiving Go routine has received the value.
