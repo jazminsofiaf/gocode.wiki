@@ -37,3 +37,9 @@ With a buffered channel, a Go routine may put a value in the channel and then co
 
 ::
 An unbuffered channel will have no room to store any data. So in order for a value to be passed over an unbuffered channel, the sending Go routine will block until the receiving Go routine has received the value.
+
+::[[Connection]]
+
+ net.DialTimeout(network, address string, timeout time.Duration) (Conn, error)
+is a function inside the network package that connect to the address in the named network with a timeout
+
