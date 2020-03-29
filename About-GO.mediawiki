@@ -1,3 +1,8 @@
+::[[init()]]
+this function is executed at the beginning and is used to set up database connections, or register with various service registries, or perform any number of other tasks that you typically only want to do once.
+We don't need to explicitly called the init() function anywhere within our program. Go handles the execution for us implicitly. The init() functions can be used within a package block and regardless of how many times that package is imported, the init() function will only be called once.
+
+
 ::[[For loop]]
  "for" [ Condition | ForClause | RangeClause ] Block .
 In its simplest form, a "for" statement specifies the repeated execution of a block as long as a boolean condition evaluates to true. The condition is evaluated before each iteration. If the condition is absent, it is equivalent to the boolean value true.
